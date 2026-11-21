@@ -1,6 +1,8 @@
-﻿using UnityEngine;
+﻿using Unity.Netcode;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using WearableItemsAPI;
+using static PowerRing.Plugin;
 
 namespace PowerRing;
 
@@ -17,7 +19,7 @@ internal partial class PowerRing : WearableObject
         {
             if (greenLightObj.activeSelf)
             {
-                ToggleGreenLight(false);
+                ToggleGreenLightRpc(false);
                 return;
             }
 
@@ -25,7 +27,7 @@ internal partial class PowerRing : WearableObject
             {
                 if (!CanCastAbility(Ability.GreenLight)) { CastAbilityFailedRpc(); return; }
 
-                ToggleGreenLight(true);
+                ToggleGreenLightRpc(true);
 
             });
         }
@@ -37,18 +39,38 @@ internal partial class PowerRing : WearableObject
                 {
                     if (!CanCastAbility(Ability.GreenLight)) { CastAbilityFailedRpc(); return; }
 
-                    ToggleGreenLight(true);
+                    ToggleGreenLightRpc(true);
 
                 });
             }
             else
             {
-                ToggleGreenLight(false);
+                ToggleGreenLightRpc(false);
             }
         }
     }
 
-    public void ToggleGreenLight(bool value)
+    //public void ToggleGreenLight(bool value)
+    //{
+    //    if (greenLightObj.activeSelf == value) { return; }
+
+    //    if (value)
+    //    {
+    //        UsePower(AbilityPowerUsageOnCast[(int)Ability.GreenLight]);
+    //        SetCooldown(Ability.GreenLight);
+    //        powerUsage += AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
+    //        greenLightObj.SetActive(true);
+    //    }
+    //    else
+    //    {
+    //        greenLightObj.SetActive(false);
+    //        powerUsage -= AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
+    //        StopCastRpc();
+    //    }
+    //}
+
+    [Rpc(SendTo.Everyone, RequireOwnership = false)]
+    public void ToggleGreenLightRpc(bool value)
     {
         if (greenLightObj.activeSelf == value) { return; }
 
@@ -63,12 +85,15 @@ internal partial class PowerRing : WearableObject
         {
             greenLightObj.SetActive(false);
             powerUsage -= AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
-            StopCastRpc();
+            StopCast();
         }
     }
 
     public void GreenLightUpdate()
     {
+        if (playerWornBy == null) { return; }
 
+        greenLightCopyObj.transform.position = playerWornBy.allHelmetLights[0].gameObject.transform.position;
+        greenLightCopyObj.transform.rotation = playerWornBy.allHelmetLights[0].gameObject.transform.rotation; // TODO: Test this
     }
 }

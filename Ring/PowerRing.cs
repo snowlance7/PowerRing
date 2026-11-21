@@ -26,6 +26,7 @@ internal partial class PowerRing : WearableObject
     public ParticleSystem energyBlastParticleSystem = null!;
     public ParticleSystem noPowerParticleSystem = null!;
     public GameObject greenLightObj = null!;
+    public GameObject greenLightCopyObj = null!;
 
     public AudioClip lowPowerSFX = null!;
     public AudioClip noPowerSFX = null!;
@@ -215,73 +216,10 @@ internal partial class PowerRing : WearableObject
             cooldowns[i] -= Time.deltaTime;
         }
 
-        if (isCasting && !CanContinueCasting())
+        if (localPlayer == playerWornBy && isCasting && !CanContinueCasting())
         {
-            StopCast();
+            StopCastRpc();
         }
-
-        if (playerWornBy != null)
-        {
-            if (inCastingAnimation)
-            {
-                if (!playerWornBy.isHoldingObject && !playerWornBy.playerBodyAnimator.GetCurrentAnimatorStateInfo(2).IsName("HoldOneHandedItem")) // TODO: Figure out how to get this working
-                {
-                    logger.LogDebug("Not in grab animation, setting grab animation");
-                    playerWornBy.inSpecialInteractAnimation = true;
-                    playerWornBy.playerBodyAnimator.Play("HoldOneHandedItem", 2);
-                    playerWornBy.playerBodyAnimator.SetBool("cancelHolding", false);
-                    //playerWornBy.playerBodyAnimator.SetTrigger("SwitchHoldAnimation");
-                    //playerWornBy.playerBodyAnimator.SetBool(hashGrab, true);
-
-                }
-                inCastingAnimationLastFrame = true;
-            }
-            else
-            {
-                if (inCastingAnimationLastFrame)
-                {
-                    inCastingAnimationLastFrame = false;
-                    if (!playerWornBy.isHoldingObject && playerWornBy.playerBodyAnimator.GetBool(hashGrab))
-                    {
-                        playerWornBy.inSpecialInteractAnimation = false;
-                        playerWornBy.playerBodyAnimator.SetBool(hashGrab, false);
-                        playerWornBy.playerBodyAnimator.SetBool("cancelHolding", true);
-                    }
-                }
-            }
-        }
-
-        //if (playerWornBy != null)
-        //{
-        //    if (inCastingAnimation)
-        //    {
-        //        if (localPlayer == playerWornBy)
-        //        {
-        //            playerWornBy.playerBodyAnimator.speed = 0f;
-        //        }
-        //        else
-        //        {
-        //            if (playerWornBy.isWalking)
-        //            {
-        //                if (playerWornBy.playingQuickSpecialAnimation)
-        //                {
-        //                    playerWornBy.playerBodyAnimator.StopPlayback(); // TODO: Test this
-        //                    playerWornBy.playingQuickSpecialAnimation = false;
-        //                }
-        //            }
-        //            else
-        //            {
-        //                if (!playerWornBy.playingQuickSpecialAnimation)
-        //                {
-        //                    playerWornBy.playingQuickSpecialAnimation = true;
-        //                    playerWornBy.playerBodyAnimator.Play("ChargeItem", 5, 0.5f);
-        //                }
-
-        //                playerWornBy.playerBodyAnimator.speed = 0f;
-        //            }
-        //        }
-        //    }
-        //}
 
         FlightUpdate();
         GreenLightUpdate();
@@ -337,14 +275,6 @@ internal partial class PowerRing : WearableObject
         return playerWornBy != null && !playerWornBy.twoHanded && !playerWornBy.twoHandedAnimation && !playerWornBy.inSpecialInteractAnimation && !playerWornBy.isClimbingLadder && !playerWornBy.isGrabbingObjectAnimation;
     }
 
-    //public bool CanCastAbilityWithAnimation(Ability ability, bool withAnimation)
-    //{
-    //    return CanUseRing()
-    //        && IsOffCooldown(ability)
-    //        && CanUsePower(AbilityPowerUsageOnCast[(int)ability])
-    //        && (!withAnimation || (!playerWornBy!.twoHanded && !playerWornBy.twoHandedAnimation && !playerWornBy.inSpecialInteractAnimation && !playerWornBy.isClimbingLadder && !playerWornBy.isGrabbingObjectAnimation)); // TODO: Test this
-    //}
-
     public bool CanCastAbility(Ability ability)
     {
         return CanUseRing()
@@ -387,7 +317,7 @@ internal partial class PowerRing : WearableObject
     {
         // TODO
         ToggleFlight(false);
-        ToggleGreenLight(false);
+        ToggleGreenLightRpc(false);
         audioSource.PlayOneShot(noPowerSFX);
     }
 
@@ -479,6 +409,13 @@ internal partial class PowerRing : WearableObject
         isCasting = true;
         inCastingAnimation = doCastingAnimation;
 
+        if (playerWornBy == localPlayer && inCastingAnimation)
+        {
+            playerWornBy.playingQuickSpecialAnimation = true;
+            playerWornBy.playerBodyAnimator.Play("ChargeItem", 5, 0.5f);
+            playerWornBy.playerBodyAnimator.speed = 0f;
+        }
+
         IEnumerator startCast(float maxGlowTime)
         {
             float elapsedTime = 0f;
@@ -499,8 +436,14 @@ internal partial class PowerRing : WearableObject
         isCasting = false;
         inCastingAnimation = false;
 
+        if (playerWornBy == localPlayer)
+        {
+            playerWornBy.playingQuickSpecialAnimation = false;
+            playerWornBy.playerBodyAnimator.speed = 1f;
+        }
+
         ToggleFlight(false);
-        ToggleGreenLight(false);
+        ToggleGreenLightRpc(false);
 
         IEnumerator stopCast(float minGlowTime)
         {
