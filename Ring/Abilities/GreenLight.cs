@@ -80,10 +80,12 @@ internal partial class PowerRing : WearableObject
             SetCooldown(Ability.GreenLight);
             powerUsage += AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
             greenLightObj.SetActive(true);
+            greenLightCopyObj.SetActive(true);
         }
         else
         {
             greenLightObj.SetActive(false);
+            greenLightCopyObj.SetActive(false);
             powerUsage -= AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
             StopCast();
         }

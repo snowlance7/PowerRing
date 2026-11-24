@@ -18,7 +18,7 @@ internal partial class PowerRing : WearableObject // Turret raycast: Player, Roo
         {
             if (context.canceled) { return; }
 
-            QuickCastAbilitySynced(() =>
+            CastAbilitySynced(() =>
             {
                 var shield = localPlayer.GetConstruct<EnergyShield>();
                 if (shield != null && shield.IsActivated)

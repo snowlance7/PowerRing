@@ -129,6 +129,8 @@ internal abstract class PowerRingConstruct : NetworkBehaviour
         ring = null;
         ActivateShield(false);
         OnDeactivate();
+
+        if (!IsServer) { return; }
         NetworkObject.Despawn(destroy: true, 1f);
     }
 
