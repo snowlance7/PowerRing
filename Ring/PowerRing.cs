@@ -75,33 +75,8 @@ internal partial class PowerRing : WearableObject
         EnergyShield = 6
     }
 
-    public static float LowPowerWarning => PluginInstance.Config.Bind("Power Ring Options", "Power Ring | Low Power Warning", 0.25f, "When the rings power is lower than this, it will trigger a low power warning to warn the player").Value;
-    public static ulong[] RingRestrictedSteamIDs => ParseSteamIds(PluginInstance.Config.Bind("Power Ring Options", "Power Ring | Restricted Steam IDs", "", "List of steam ids separated by commas of players who can use the Power Ring. Leave blank to allow all players to use it.").Value); // TODO
-
-    [StaticInit]
-    public static void Init()
-    {
-        _ = RingRestrictedSteamIDs;
-
-        _ = ShowBubbleShieldOnClient;
-        _ = MaxSharedBubbleShields;
-
-        _ = EnergyBlastEnemyKnockbackForce;
-        _ = EnergyBlastPlayerKnockbackForce;
-        _ = EnergyBlastEnemyDamage;
-        _ = EnergyBlastPlayerDamage;
-
-        _ = MaxEnergyCages;
-
-        _ = MaxEnergyConstructs;
-
-        _ = FlightHover;
-        _ = FlightSpeed;
-
-        _ = OathRequired;
-
-        ShieldVisuals.SetUpShieldVisualization();
-    }
+    [StaticConfig] public static float LowPowerWarning => PluginInstance.Config.Bind("Power Ring Options", "Power Ring | Low Power Warning", 0.25f, "When the rings power is lower than this, it will trigger a low power warning to warn the player").Value;
+    [StaticConfig] public static ulong[] RingRestrictedSteamIDs => ParseSteamIds(PluginInstance.Config.Bind("Power Ring Options", "Power Ring | Restricted Steam IDs", "", "List of steam ids separated by commas of players who can use the Power Ring. Leave blank to allow all players to use it.").Value); // TODO
 
     public void Awake()
     {

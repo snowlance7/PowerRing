@@ -13,10 +13,10 @@ internal partial class PowerRing : WearableObject
 {
     public AudioClip energyBlastSFX = null!;
 
-    public static float EnergyBlastEnemyKnockbackForce => PluginInstance.Config.Bind("Energy Blast", "Enemy Knockback Force", 50f, "How much knockback force the energy blast applies to enemies.").Value;
-    public static float EnergyBlastPlayerKnockbackForce => PluginInstance.Config.Bind("Energy Blast", "Player Knockback Force", 50f, "How much knockback force the energy blast applies to players.").Value;
-    public static int EnergyBlastEnemyDamage => PluginInstance.Config.Bind("Energy Blast", "Enemy Damage", 1, "How much damage the energy blast deals to enemies.").Value;
-    public static int EnergyBlastPlayerDamage => PluginInstance.Config.Bind("Energy Blast", "Player Damage", 10, "How much damage the energy blast deals to players.").Value;
+    [StaticConfig] public static float EnergyBlastEnemyKnockbackForce => PluginInstance.Config.Bind("Energy Blast", "Enemy Knockback Force", 50f, "How much knockback force the energy blast applies to enemies.").Value;
+    [StaticConfig] public static float EnergyBlastPlayerKnockbackForce => PluginInstance.Config.Bind("Energy Blast", "Player Knockback Force", 50f, "How much knockback force the energy blast applies to players.").Value;
+    [StaticConfig] public static int EnergyBlastEnemyDamage => PluginInstance.Config.Bind("Energy Blast", "Enemy Damage", 1, "How much damage the energy blast deals to enemies.").Value;
+    [StaticConfig] public static int EnergyBlastPlayerDamage => PluginInstance.Config.Bind("Energy Blast", "Player Damage", 10, "How much damage the energy blast deals to players.").Value;
     
     const float energyBlastDistance = 5f;
 

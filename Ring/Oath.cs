@@ -1,4 +1,5 @@
 ﻿using GameNetcodeStuff;
+using SnowyLib;
 using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -10,7 +11,7 @@ namespace PowerRing;
 
 internal partial class PowerRing : WearableObject
 {
-    public static bool OathRequired => PluginInstance.Config.Bind("Power Ring Options", "Power Ring | Oath Required", true, "If true, you will not be able to use the ring until you recite the oath").Value;
+    [StaticConfig] public static bool OathRequired => PluginInstance.Config.Bind("Power Ring Options", "Power Ring | Oath Required", true, "If true, you will not be able to use the ring until you recite the oath").Value;
 
     public bool LocalPlayerRecitedOath => ringOwner != null && ringOwner == localPlayer;
     [HideInInspector] public PlayerControllerB? ringOwner;
@@ -32,7 +33,6 @@ internal partial class PowerRing : WearableObject
 
                 logger.LogDebug("Starting oath");
                 oathAudioSource.Play();
-                logger.LogDebug("Starting oath");
 
                 float elapsedTime = 0f;
                 while (elapsedTime < 5f)

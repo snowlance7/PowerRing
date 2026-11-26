@@ -14,4 +14,9 @@ internal static class Extensions
     {
         return PowerRingConstruct.Instances.OfType<T>().FirstOrDefault(x => x.player == player);
     }
+
+    public static T? GetConstruct<T>(this PowerRing ring) where T : PowerRingConstruct
+    {
+        return PowerRingConstruct.Instances.OfType<T>().FirstOrDefault(x => x.ring == ring);
+    }
 }

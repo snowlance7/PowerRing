@@ -20,9 +20,10 @@ internal partial class PowerRing : WearableObject // Turret raycast: Player, Roo
 
             CastAbilitySynced(() =>
             {
-                var shield = localPlayer.GetConstruct<EnergyShield>();
+                var shield = this.GetConstruct<EnergyShield>();
                 if (shield != null && shield.IsActivated)
                 {
+                    StopCastRpc();
                     shield.DeactivateRpc();
                     return;
                 }
@@ -45,7 +46,7 @@ internal partial class PowerRing : WearableObject // Turret raycast: Player, Roo
             {
                 StopCastRpc();
 
-                var shield = localPlayer.GetConstruct<EnergyShield>();
+                var shield = this.GetConstruct<EnergyShield>();
                 if (shield != null && shield.IsActivated)
                 {
                     shield.DeactivateRpc();
@@ -58,7 +59,7 @@ internal partial class PowerRing : WearableObject // Turret raycast: Player, Roo
     public void CastEnergyShieldRpc()
     {
         if (!IsServer) { return; }
-        var shieldObj = Instantiate(PowerRingContentHandler.Instance.PowerRing.EnergyShieldPrefab, transform);
+        var shieldObj = Instantiate(PowerRingContentHandler.Instance.PowerRing!.EnergyShieldPrefab, transform);
         shieldObj.GetComponent<NetworkObject>().Spawn(destroyWithScene: true, (netObj) =>
         {
             if (netObj == null) { logger.LogError("netObj is null"); return; }
@@ -72,10 +73,12 @@ internal class EnergyShield : PowerRingConstruct
 {
     public override Ability Ability => Ability.EnergyShield;
 
-    readonly Vector3 rotationOffset = new Vector3(0, 0, 0);
-    readonly Vector3 positionOffset = new Vector3(0, 0, 0);
+    [StaticConfig] static Vector3 positionOffsetLocal => PluginInstance.Config.Bind("Energy Shield", "Position Offset Local", new Vector3(0f, 0.2f, 0.5f), "Position offset of the energy shield relative to the ring wearers ring. This is what the player wearing the ring sees.").Value;
+    [StaticConfig] static Vector3 rotationOffsetLocal => PluginInstance.Config.Bind("Energy Shield", "Rotation Offset Local", new Vector3(0f, 0f, -90f), "Rotation offset of the energy shield relative to the ring wearers ring. This is what the player wearing the ring sees.").Value;
+    [StaticConfig] static Vector3 positionOffset => PluginInstance.Config.Bind("Energy Shield", "Position Offset", new Vector3(0f, 0f, 1f), "Position offset of the energy shield relative to the ring wearers gameplay camera. This is what players not wearing the ring see.").Value;
+    [StaticConfig] static Vector3 rotationOffset => PluginInstance.Config.Bind("Energy Shield", "Rotation Offset", new Vector3(0f, 0f, 0f), "Rotation offset of the energy shield relative to the ring wearers gameplay camera. This is what players not wearing the ring see.").Value;
 
-    public Transform? parentObject => ring?.transform;
+    public Transform? parentObject => localPlayer == ring?.playerWornBy ? ring?.transform : ring?.playerWornBy?.gameplayCamera.transform;
 
     public override void Awake()
     {
@@ -98,9 +101,9 @@ internal class EnergyShield : PowerRingConstruct
         if (parentObject != null)
         {
             base.transform.rotation = parentObject.rotation;
-            base.transform.Rotate(rotationOffset);
+            base.transform.Rotate(localPlayer == ring?.playerWornBy ? rotationOffsetLocal : rotationOffset);
             base.transform.position = parentObject.position;
-            Vector3 _positionOffset = positionOffset;
+            Vector3 _positionOffset = localPlayer == ring?.playerWornBy ? positionOffsetLocal : positionOffset;
             _positionOffset = parentObject.rotation * _positionOffset;
             base.transform.position += _positionOffset;
         }

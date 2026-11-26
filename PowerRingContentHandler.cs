@@ -25,14 +25,14 @@ public class PowerRingContentHandler : ContentHandler<PowerRingContentHandler>
         [LoadFromBundle("EnergyShield.prefab")]
         public GameObject EnergyShieldPrefab { get; private set; } = null!;
     }
-    public PowerRingAssets? PowerRing;
+    public PowerRingAssets PowerRing;
 
     public class PowerBatteryAssets(DuskMod mod, string filePath) : AssetBundleLoader<PowerBatteryAssets>(mod, filePath) { }
     public PowerBatteryAssets? PowerBattery;
 
     public PowerRingContentHandler(DuskMod mod) : base(mod)
     {
-        RegisterContent("power_ring", out PowerRing);
+        RegisterContent("power_ring", out PowerRing!);
         RegisterContent("power_battery", out PowerBattery);
     }
 }

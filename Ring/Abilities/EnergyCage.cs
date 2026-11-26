@@ -12,7 +12,7 @@ namespace PowerRing;
 internal partial class PowerRing : WearableObject
 {
     public const float energyCageCastDistance = 5f;
-    public static int MaxEnergyCages => PluginInstance.Config.Bind("Energy Cage", "Max Energy Cages", 2, "The max amount of energy cages that can be active at once. If AbilityToggle is off, this is always 1.").Value;
+    [StaticConfig] public static int MaxEnergyCages => PluginInstance.Config.Bind("Energy Cage", "Max Energy Cages", 2, "The max amount of energy cages that can be active at once. If AbilityToggle is off, this is always 1.").Value;
 
     private void EnergyCageKeyPressed(InputAction.CallbackContext context) // Energy Cage
     {

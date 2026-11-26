@@ -1,6 +1,7 @@
 ﻿using EnergyShieldEffect;
 using GameNetcodeStuff;
 using HarmonyLib;
+using SnowyLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -47,6 +48,7 @@ internal static class ShieldVisuals
         }
     }
 
+    [StaticInit]
     public static void SetUpShieldVisualization()
     {
         if (!PowerRing.IsEnabled || !PowerRing.UsingEnergyShieldEffect) { return; }

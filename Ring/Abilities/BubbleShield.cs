@@ -12,8 +12,8 @@ namespace PowerRing;
 
 internal partial class PowerRing : WearableObject
 {
-    public static bool ShowBubbleShieldOnClient => PluginInstance.Config.Bind("Bubble Shield", "Show Shield On Client", true, "If the shield effect should be visible on the client. Does not prevent you from seeing other players shield, just your own.").Value;
-    public static int MaxSharedBubbleShields => PluginInstance.Config.Bind("Bubble Shield", "Max Shared Shields", 2, "The max amount of shared bubble shields that can be active at once. If AbilityToggle is off, this is always 1.").Value;
+    [StaticConfig] public static bool ShowBubbleShieldOnClient => PluginInstance.Config.Bind("Bubble Shield", "Show Shield On Client", true, "If the shield effect should be visible on the client. Does not prevent you from seeing other players shield, just your own.").Value;
+    [StaticConfig] public static int MaxSharedBubbleShields => PluginInstance.Config.Bind("Bubble Shield", "Max Shared Shields", 2, "The max amount of shared bubble shields that can be active at once. If AbilityToggle is off, this is always 1.").Value;
 
     public const float bubbleShieldCastDistance = 20f;
 

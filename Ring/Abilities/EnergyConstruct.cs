@@ -12,7 +12,7 @@ namespace PowerRing;
 internal partial class PowerRing : WearableObject
 {
     const float energyConstructCastDistance = 10f;
-    public static int MaxEnergyConstructs => PluginInstance.Config.Bind("Energy Construct", "Max Energy Constructs", 2, "The max amount of energy constructs that can be active at once. If AbilityToggle is off, this is always 1.").Value;
+    [StaticConfig] public static int MaxEnergyConstructs => PluginInstance.Config.Bind("Energy Construct", "Max Energy Constructs", 2, "The max amount of energy constructs that can be active at once. If AbilityToggle is off, this is always 1.").Value;
 
     private void EnergyConstructKeyPressed(InputAction.CallbackContext context)
     {
