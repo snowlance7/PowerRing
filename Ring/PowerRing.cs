@@ -193,6 +193,7 @@ internal partial class PowerRing : WearableObject
 
         if (localPlayer == playerWornBy && isCasting && !CanContinueCasting())
         {
+            logger.LogDebug("CanContinueCasting is false, stopping cast animation");
             StopCastRpc();
         }
 
@@ -223,6 +224,15 @@ internal partial class PowerRing : WearableObject
         else
         {
             base.LateUpdate();
+        }
+    }
+
+    public override void EquipItem()
+    {
+        base.EquipItem();
+        if (!OathRequired && localPlayer == playerWornBy && !LocalPlayerRecitedOath)
+        {
+            ChangeRingOwnershipRpc(localPlayer.actualClientId);
         }
     }
 
@@ -291,6 +301,7 @@ internal partial class PowerRing : WearableObject
     public void OnNoPower()
     {
         // TODO
+        logger.LogDebug("No power left, powering down ring");
         ToggleFlight(false);
         ToggleGreenLightRpc(false);
         audioSource.PlayOneShot(noPowerSFX);
@@ -384,7 +395,7 @@ internal partial class PowerRing : WearableObject
         isCasting = true;
         inCastingAnimation = doCastingAnimation;
 
-        if (playerWornBy == localPlayer && inCastingAnimation)
+        if (playerWornBy == localPlayer && doCastingAnimation)
         {
             playerWornBy.playingQuickSpecialAnimation = true;
             playerWornBy.playerBodyAnimator.Play("ChargeItem", 5, 0.5f);
@@ -408,6 +419,7 @@ internal partial class PowerRing : WearableObject
 
     public void StopCast(float minGlowTime = 1f)
     {
+        logger.LogDebug("Stopping cast");
         isCasting = false;
         inCastingAnimation = false;
 
@@ -417,8 +429,8 @@ internal partial class PowerRing : WearableObject
             playerWornBy.playerBodyAnimator.speed = 1f;
         }
 
-        ToggleFlight(false);
-        ToggleGreenLightRpc(false);
+        //ToggleFlight(false);
+        //ToggleGreenLightRpc(false); // This causes stack overflow
 
         IEnumerator stopCast(float minGlowTime)
         {

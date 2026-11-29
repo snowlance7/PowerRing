@@ -12,7 +12,7 @@ namespace PowerRing;
 internal partial class PowerRing : WearableObject
 {
     [StaticConfig] public static bool FlightHover => PluginInstance.Config.Bind("Flight", "Hover", true, "If the flight ability should allow hovering instead of requiring continuous movement.").Value;
-    [StaticConfig] public static float FlightSpeed => PluginInstance.Config.Bind("Flight", "Speed", 1f, "How fast the player should move while flying").Value;
+    [StaticConfig] public static float FlightSpeed => PluginInstance.Config.Bind("Flight", "Speed", 5f, "How fast the player should move while flying").Value;
 
     private static readonly int Walking = Animator.StringToHash("Walking");
     private static readonly int Sprinting = Animator.StringToHash("Sprinting");
@@ -30,13 +30,15 @@ internal partial class PowerRing : WearableObject
 
         if (AbilityToggle[(int)Ability.Flight])
         {
+            if (!context.started) { return; }
+
             if (isFlying)
             {
                 ToggleFlight(false);
                 return;
             }
 
-            CastAbilitySynced(() =>
+            QuickCastAbilitySynced(() =>
             {
                 if (!CanCastAbility(Ability.Flight)) { CastAbilityFailedRpc(); return; }
 
@@ -48,7 +50,7 @@ internal partial class PowerRing : WearableObject
         {
             if (context.started)
             {
-                CastAbilitySynced(() =>
+                QuickCastAbilitySynced(() =>
                 {
                     if (!CanCastAbility(Ability.Flight)) { CastAbilityFailedRpc(); return; }
 
@@ -73,12 +75,14 @@ internal partial class PowerRing : WearableObject
             SetCooldown(Ability.Flight);
             powerUsage += AbilityPowerUsagePerSecond[(int)Ability.Flight];
             isFlying = true;
+            logger.LogDebug("Flight enabled");
         }
         else
         {
             isFlying = false;
             powerUsage -= AbilityPowerUsagePerSecond[(int)Ability.Flight];
             StopCastRpc();
+            logger.LogDebug("Flight disabled");
         }
     }
 

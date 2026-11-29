@@ -17,9 +17,12 @@ internal partial class PowerRing : WearableObject
 
         if (AbilityToggle[(int)Ability.GreenLight])
         {
+            if (!context.started) { return; }
+
             if (greenLightObj.activeSelf)
             {
                 ToggleGreenLightRpc(false);
+                StopCast();
                 return;
             }
 
@@ -46,28 +49,10 @@ internal partial class PowerRing : WearableObject
             else
             {
                 ToggleGreenLightRpc(false);
+                StopCast();
             }
         }
     }
-
-    //public void ToggleGreenLight(bool value)
-    //{
-    //    if (greenLightObj.activeSelf == value) { return; }
-
-    //    if (value)
-    //    {
-    //        UsePower(AbilityPowerUsageOnCast[(int)Ability.GreenLight]);
-    //        SetCooldown(Ability.GreenLight);
-    //        powerUsage += AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
-    //        greenLightObj.SetActive(true);
-    //    }
-    //    else
-    //    {
-    //        greenLightObj.SetActive(false);
-    //        powerUsage -= AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
-    //        StopCastRpc();
-    //    }
-    //}
 
     [Rpc(SendTo.Everyone, RequireOwnership = false)]
     public void ToggleGreenLightRpc(bool value)
@@ -79,15 +64,20 @@ internal partial class PowerRing : WearableObject
             UsePower(AbilityPowerUsageOnCast[(int)Ability.GreenLight]);
             SetCooldown(Ability.GreenLight);
             powerUsage += AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
-            greenLightObj.SetActive(true);
-            greenLightCopyObj.SetActive(true);
         }
         else
         {
-            greenLightObj.SetActive(false);
-            greenLightCopyObj.SetActive(false);
             powerUsage -= AbilityPowerUsagePerSecond[(int)Ability.GreenLight];
             StopCast();
+        }
+
+        if (localPlayer == playerWornBy)
+        {
+            greenLightObj.SetActive(value);
+        }
+        else
+        {
+            greenLightCopyObj.SetActive(value);
         }
     }
 
