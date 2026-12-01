@@ -98,6 +98,7 @@ internal abstract class PowerRingConstruct : NetworkBehaviour
         ring.powerUsage += PowerUsagePerSecond;
         ring.lastConstruct = this;
         ActivateShield(true);
+        audioSource.PlayOneShot(activateSFX);
         OnActivate();
     }
 
@@ -109,7 +110,7 @@ internal abstract class PowerRingConstruct : NetworkBehaviour
             return;
         }
 
-        shield.enabled = value;
+        //shield.enabled = value;
         shield.SetShieldActive(value);
     }
 
@@ -128,6 +129,7 @@ internal abstract class PowerRingConstruct : NetworkBehaviour
         ring?.powerUsage -= PowerUsagePerSecond;
         ring = null;
         ActivateShield(false);
+        audioSource.PlayOneShot(deactivateSFX);
         OnDeactivate();
 
         if (!IsServer) { return; }

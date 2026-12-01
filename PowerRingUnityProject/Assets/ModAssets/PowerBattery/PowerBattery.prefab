@@ -469,7 +469,6 @@ MonoBehaviour:
   grabbableToEnemies: 1
   hasBeenHeld: 0
   rotateObject: 0
-  interactTrigger: {fileID: 7244097047178664251}
   insertRingSFX: {fileID: 8300000, guid: 80ccb6846046ba0408fd0d17ad8988ce, type: 3}
   chargeRingSFX: {fileID: 8300000, guid: f0f2dd88e9d4cc44b8519727a1eb5e4e, type: 3}
 --- !u!1 &6961908950977701351
@@ -554,7 +553,7 @@ MonoBehaviour:
   hoverIcon: {fileID: 21300000, guid: 4d983286d7313204d9b8c2cc5b59f11d, type: 3}
   hoverTip: Charge Ring [E]
   disabledHoverIcon: {fileID: 0}
-  disabledHoverTip: Requires Power Ring
+  disabledHoverTip: Power Ring required
   interactable: 1
   oneHandedItemAllowed: 1
   twoHandedItemAllowed: 0

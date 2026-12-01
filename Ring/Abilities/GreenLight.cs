@@ -57,7 +57,8 @@ internal partial class PowerRing : WearableObject
     [Rpc(SendTo.Everyone, RequireOwnership = false)]
     public void ToggleGreenLightRpc(bool value)
     {
-        if (greenLightObj.activeSelf == value) { return; }
+        if (greenLightObj.activeSelf == value && localPlayer == lastPlayerWornBy) { return; }
+        if (greenLightCopyObj.activeSelf == value && localPlayer != lastPlayerWornBy) { return; }
 
         if (value)
         {
@@ -71,7 +72,7 @@ internal partial class PowerRing : WearableObject
             StopCast();
         }
 
-        if (localPlayer == playerWornBy)
+        if (localPlayer == lastPlayerWornBy)
         {
             greenLightObj.SetActive(value);
         }

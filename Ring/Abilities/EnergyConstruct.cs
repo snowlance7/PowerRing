@@ -77,7 +77,7 @@ internal partial class PowerRing : WearableObject
     [Rpc(SendTo.Server, RequireOwnership = false)]
     private void SpawnEnergyConstructRpc(Vector3 position, Quaternion rotation)
     {
-        var constructObj = Instantiate(PowerRingContentHandler.Instance.PowerRing.EnergyConstructPrefab, position, rotation, RoundManager.Instance.mapPropsContainer.transform);
+        var constructObj = Instantiate(PowerRingContentHandler.Instance.PowerRing.EnergyConstructPrefab, position, rotation);
         constructObj.GetComponent<NetworkObject>().Spawn(destroyWithScene: true, (netObj) =>
         {
             netObj.GetComponent<EnergyConstruct>().ActivateRpc(this.NetworkObject);
@@ -85,7 +85,7 @@ internal partial class PowerRing : WearableObject
     }
 }
 
-internal class EnergyConstruct : PowerRingConstruct // TODO
+internal class EnergyConstruct : PowerRingConstruct // TODO: doesnt show for other people
 {
     public override Ability Ability => Ability.EnergyConstruct;
 }

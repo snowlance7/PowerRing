@@ -76,7 +76,7 @@ internal partial class PowerRing : WearableObject
         SpawnEnergyCageRpc(enemy.NetworkObject);
     }
 
-    [Rpc(SendTo.Everyone, RequireOwnership = false)]
+    [Rpc(SendTo.Server, RequireOwnership = false)]
     public void SpawnEnergyCageRpc(NetworkObjectReference netRef)
     {
         if (!netRef.TryGet(out NetworkObject netObj)) { logger.LogError("EnergyCageRpc: Failed to get netObj from netRef"); return; }
