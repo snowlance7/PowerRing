@@ -8,22 +8,23 @@ internal class PowerBattery : PhysicsProp
 {
     public static bool IsEnabled => LethalContent.Items[PowerRingKeys.PowerBattery] != null;
 
-    [SerializeField] AudioClip insertRingSFX = null!; // TODO
-    [SerializeField] AudioClip chargeRingSFX = null!; // TODO
+    [SerializeField] AudioClip insertRingSFX = null!;
+    [SerializeField] AudioClip chargeRingSFX = null!;
 
-    InteractTrigger interactTrigger = null!;
+    Collider interactTriggerCollider = null!;
     AudioSource audioSource = null!;
 
     public void Awake()
     {
-        interactTrigger = gameObject.GetComponentInChildren<InteractTrigger>();
+        interactTriggerCollider = gameObject.GetComponentInChildren<InteractTrigger>().gameObject.GetComponent<Collider>();
         audioSource = gameObject.GetComponent<AudioSource>();
     }
 
     public override void Update()
     {
         base.Update();
-        interactTrigger.interactable = PowerRing.Instances.Any(x => x.CanUseRing());
+        //interactTrigger.interactable = PowerRing.Instances.Any(x => x.CanUseRing());
+        interactTriggerCollider.enabled = PowerRing.Instances.Any(x => x.CanUseRing());
     }
 
     public void ChargeRing() // InteractTrigger

@@ -16,7 +16,7 @@ MonoBehaviour:
   itemName: Power Battery
   spawnPositionTypes: []
   twoHanded: 1
-  twoHandedAnimation: 0
+  twoHandedAnimation: 1
   disableHandsOnWall: 0
   canBeGrabbedBeforeGameStart: 1
   disallowUtilitySlot: 1
@@ -37,7 +37,7 @@ MonoBehaviour:
   batteryUsage: 0
   automaticallySetUsingPower: 0
   itemIcon: {fileID: 21300000, guid: 7cff049b550a3824f83eff4a4af2fff2, type: 3}
-  grabAnim: 
+  grabAnim: HoldForward
   useAnim: 
   pocketAnim: 
   throwAnim: 
@@ -54,11 +54,11 @@ MonoBehaviour:
   isDefensiveWeapon: 0
   toolTips: []
   verticalOffset: 0
-  floorYOffset: 0
+  floorYOffset: -90
   allowDroppingAheadOfPlayer: 1
   restingRotation: {x: 0, y: 0, z: 0}
-  rotationOffset: {x: 0, y: 0, z: 0}
-  positionOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: -80, z: -5}
+  positionOffset: {x: 0.15, y: -0.45, z: 0.35}
   meshOffset: 1
   meshVariants: []
   materialVariants: []
